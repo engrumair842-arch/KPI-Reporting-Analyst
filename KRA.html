@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KPI Reporting Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #0B1F3A; --blue: #1A4B8C; --mid: #2E75B6;
+    --accent: #00C2CB; --light: #F0F6FF; --white: #FFFFFF;
+    --gray: #6B7A90; --border: #D0DFF0;
+  }
+  body { font-family: 'DM Sans', sans-serif; background: #EBF2FA; color: #1A2A3A; min-height: 100vh; padding: 40px 20px; }
+  .page { max-width: 860px; margin: 0 auto; animation: fadeUp .6s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .header { background: var(--navy); border-radius: 16px 16px 0 0; padding: 44px 48px 36px; position: relative; overflow: hidden; }
+  .header::before { content: ''; position: absolute; top: -60px; right: -60px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(0,194,203,.18) 0%, transparent 70%); }
+  .header::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--mid)); }
+  .tag { display: inline-block; background: rgba(0,194,203,.15); color: var(--accent); font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 4px 12px; border-radius: 20px; border: 1px solid rgba(0,194,203,.3); margin-bottom: 16px; }
+  .job-title { font-family: 'Playfair Display', serif; font-size: 34px; font-weight: 900; color: var(--white); line-height: 1.15; }
+  .meta-bar { background: var(--blue); padding: 18px 48px; display: flex; flex-wrap: wrap; gap: 10px 24px; }
+  .meta-item { display: flex; align-items: center; gap: 7px; font-size: 13px; color: rgba(255,255,255,.75); }
+  .meta-item .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .meta-item strong { color: var(--white); font-weight: 500; }
+  .body { background: var(--white); padding: 44px 48px; display: grid; gap: 36px; }
+  .section-label { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--mid); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .summary-text { font-size: 15px; line-height: 1.8; color: #2A3A4A; }
+  .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .info-card { background: var(--light); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; }
+  .info-card .label { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); margin-bottom: 4px; }
+  .info-card .value { font-size: 14px; font-weight: 500; color: var(--navy); line-height: 1.5; }
+  .resp-group { margin-bottom: 24px; }
+  .resp-group:last-child { margin-bottom: 0; }
+  .group-title { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--navy); background: var(--light); border-left: 3px solid var(--accent); padding: 7px 12px; border-radius: 0 6px 6px 0; margin-bottom: 12px; }
+  .resp-list, .qual-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .resp-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.65; color: #2A3A4A; }
+  .resp-list li::before { content: ''; width: 7px; height: 7px; min-width: 7px; border-radius: 2px; background: var(--accent); margin-top: 7px; }
+  .qual-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.65; color: #2A3A4A; }
+  .qual-list li::before { content: '✓'; color: var(--mid); font-weight: 700; font-size: 13px; margin-top: 2px; min-width: 16px; }
+  .skills-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-pill { background: var(--light); border: 1px solid var(--border); border-radius: 20px; padding: 6px 14px; font-size: 13px; font-weight: 500; color: var(--blue); transition: background .2s, border-color .2s; cursor: default; }
+  .skill-pill:hover { background: var(--blue); color: var(--white); border-color: var(--blue); }
+  .footer { background: var(--navy); border-radius: 0 0 16px 16px; padding: 20px 48px; display: flex; justify-content: space-between; align-items: center; }
+  .footer .f-left, .footer .f-right { font-size: 12px; color: rgba(255,255,255,.45); }
+  .footer strong { color: rgba(255,255,255,.75); }
+  @media (max-width: 600px) { .header, .body, .meta-bar, .footer { padding-left: 24px; padding-right: 24px; } .job-title { font-size: 26px; } .info-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="tag">Reporting &amp; Performance Analytics</div>
+    <h1 class="job-title">KPI Reporting Analyst</h1>
+  </div>
+
+  <div class="meta-bar">
+    <div class="meta-item"><span class="dot"></span><strong>Department:</strong>&nbsp; PMO – Reporting &amp; Performance Analytics</div>
+    <div class="meta-item"><span class="dot"></span><strong>Employment:</strong>&nbsp; Full-Time</div>
+    <div class="meta-item"><span class="dot"></span><strong>Experience:</strong>&nbsp; 2+ Years</div>
+    <div class="meta-item"><span class="dot"></span><strong>Certifications:</strong>&nbsp; CAPM Preferred · Power BI or Excel Associate Certification a Plus</div>
+  </div>
+
+  <div class="body">
+
+    <div>
+      <div class="section-label">Position Summary</div>
+      <p class="summary-text">
+        The KPI Reporting Analyst is a precision-focused reporting role within the organization's hyperscale PMO Reporting and Performance Analytics function, responsible for owning the production, accuracy, consistency, and timely distribution of all structured KPI reports and performance scorecards across the organization's hyperscale fiber program portfolio. Reporting to the VP of Program Management and working in close day-to-day coordination with the PMO Analyst, Data Analyst (Project Performance), and Business Intelligence Analyst, this role serves as the reporting engine of the analytics team — ensuring that every scheduled KPI report, program scorecard, executive performance summary, and client-facing metric submission is produced accurately, formatted correctly, distributed on time, and fully reconciled against the underlying source data. While the BI Analyst and Data Analyst focus on strategic analysis and data infrastructure, the KPI Reporting Analyst focuses on the structured, repeatable, high-accuracy production of the organization's standard reporting portfolio — making sure the right metrics reach the right people at the right time, every time, without errors or delays that could undermine trust in the organization's performance reporting across its hyperscale data center delivery operations.
+      </p>
+    </div>
+
+    <div>
+      <div class="section-label">Position Details</div>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="label">Location</div>
+          <div class="value">Corporate HQ / Hybrid</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Certifications Required</div>
+          <div class="value">CAPM Preferred · Microsoft Excel Associate or Power BI Data Analyst Certifications a Strong Plus</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Minimum Experience</div>
+          <div class="value">2+ years KPI Reporting, Data Reporting, or PMO Analyst Role · Construction or Infrastructure Preferred</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Education</div>
+          <div class="value">Bachelor's in Business Administration, Information Systems, or Statistics · Business Analytics or Finance Accepted</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-label">Key Responsibilities</div>
+
+      <div class="resp-group">
+        <div class="group-title">KPI Framework Ownership &amp; Metric Definition</div>
+        <ul class="resp-list">
+          <li>Own and maintain the organization's hyperscale PMO KPI framework — maintaining a current, comprehensive register of all KPIs tracked across the organization's hyperscale fiber program portfolio, including each metric's formal definition, calculation methodology, data source, reporting frequency, performance threshold, and responsible Program Manager — ensuring every KPI is consistently defined and applied across all reports and reporting periods</li>
+          <li>Collaborate with the Business Intelligence Analyst and Portfolio Manager to evaluate, define, and onboard new KPIs when requested by the VP of Program Management or Program Directors — documenting full KPI specifications including data source, calculation logic, baseline value, target threshold, and reporting format before incorporating new metrics into the organization's standard reporting suite</li>
+          <li>Maintain the organization's KPI definition library — ensuring all KPI definitions, calculation formulas, threshold values, and data source mappings are accurately documented in the organization's PMO data dictionary and communicated consistently to all Program Managers, Project Managers, and PMO team members who contribute to or consume KPI reporting outputs</li>
+          <li>Conduct periodic KPI relevance reviews — working with the Portfolio Manager and Business Intelligence Analyst to assess whether existing KPIs remain aligned with the organization's strategic delivery priorities, and recommending the addition, modification, or retirement of metrics as the organization's hyperscale portfolio evolves and PMO governance standards mature</li>
+          <li>Develop and maintain KPI scorecards for each active hyperscale program — defining program-specific KPI targets based on contract requirements, client performance expectations, and the organization's internal delivery benchmarks, and maintaining a current scorecard baseline for each program from kickoff through formal project closeout</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">Scheduled Report Production &amp; Distribution</div>
+        <ul class="resp-list">
+          <li>Own the production and distribution of the organization's full suite of scheduled PMO KPI reports — including weekly program performance summaries, bi-weekly executive scorecards, monthly portfolio KPI reports, quarterly performance trend packages, and any client-contractually required performance reporting deliverables — ensuring all reports are completed accurately and distributed to the correct recipient lists within the agreed reporting windows without exception</li>
+          <li>Maintain the organization's master reporting calendar — tracking every scheduled KPI report, performance scorecard, client reporting obligation, and executive briefing data package across the full hyperscale portfolio, with clear owners, data collection deadlines, review checkpoints, and final distribution deadlines for each recurring deliverable</li>
+          <li>Coordinate data collection from Program Managers, Project Coordinators, and project controls teams ahead of each reporting cycle — issuing data collection requests on schedule, following up on late submissions, validating incoming data for completeness, and escalating persistent non-submission to the PMO Analyst for governance tracking</li>
+          <li>Produce the organization's weekly program performance scorecard — compiling schedule performance (SPI), cost performance (CPI), milestone achievement rate, risk register currency, change order volume, quality defect rate, safety incident count, and reporting compliance metrics for every active hyperscale program, formatted to the organization's standard scorecard template and reviewed by the PMO Analyst before distribution</li>
+          <li>Produce the organization's monthly executive portfolio KPI report — aggregating weekly scorecard data into a structured monthly performance summary that tracks KPI trends over the period, highlights programs with deteriorating performance against threshold values, and provides a concise narrative summary of portfolio-wide delivery health for review by the VP of Program Management</li>
+          <li>Produce client-facing KPI performance reports as required by hyperscale client contractual reporting obligations — ensuring all client metric submissions are accurate, formatted to client-specified templates, reviewed by the responsible Program Manager, and submitted on time in compliance with contract reporting schedule requirements</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">Data Validation &amp; Reporting Accuracy</div>
+        <ul class="resp-list">
+          <li>Perform rigorous data validation on all KPI inputs before each reporting cycle — cross-checking submitted program data against prior period values, logical consistency rules, and known project status to identify anomalous values, missing data fields, calculation errors, and implausible metric readings that could compromise reporting accuracy</li>
+          <li>Reconcile KPI data across multiple source inputs — verifying that schedule data from Primavera P6, cost data from the project accounting system, field production data from daily reports, and quality data from inspection logs are consistent with each other before aggregating into KPI calculations, and resolving discrepancies with the relevant Program Manager or Data Analyst before reports are finalized</li>
+          <li>Maintain a data validation log for each reporting cycle — documenting all data anomalies identified, their resolution status, the corrective action taken, and the Program Manager or team member responsible for providing corrected data, ensuring a complete audit trail of data quality management across the organization's KPI reporting process</li>
+          <li>Conduct post-distribution accuracy checks after each major report release — reviewing distributed reports for formatting errors, calculation discrepancies, and data currency issues, and issuing prompt corrected report distributions when errors are identified, with clear communication to all recipients about the nature and scope of the correction</li>
+          <li>Develop and maintain the organization's KPI data validation checklist — documenting the specific validation checks applied to each metric before each reporting cycle, ensuring the validation process is rigorous, consistent, and reproducible across all members of the Reporting and Performance Analytics team</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">Scorecard Development &amp; Performance Threshold Management</div>
+        <ul class="resp-list">
+          <li>Design, build, and maintain the organization's standard KPI scorecard templates — developing professionally formatted, color-coded scorecard layouts in Excel and Power BI that clearly communicate each program's performance status against defined thresholds using traffic-light (RAG) status indicators, trend arrows, and period-over-period variance flags that enable rapid performance assessment by Program Managers and PMO leadership</li>
+          <li>Maintain and update KPI performance thresholds across all active programs — applying the organization's standard performance threshold framework (Green/Amber/Red status boundaries) to each program's KPI scorecard, adjusting thresholds where client contractual requirements or program-specific risk profiles require different performance standards, and documenting all threshold variations with supporting rationale</li>
+          <li>Produce program-specific KPI trend charts — generating period-over-period performance trend visualizations for each active hyperscale program that show SPI, CPI, milestone adherence, and other key metrics over the program's delivery timeline, enabling Program Managers and PMO leadership to assess performance trajectory rather than point-in-time status alone</li>
+          <li>Develop and maintain the organization's portfolio-level performance scorecard — aggregating individual program RAG status ratings into a single portfolio health view that provides the VP of Program Management and Portfolio Manager with an at-a-glance summary of overall portfolio delivery performance, highlighting programs requiring immediate attention and celebrating programs achieving consistently strong delivery results</li>
+          <li>Support the Governance Manager and PMO Compliance Manager in producing governance compliance scorecards — calculating and reporting governance KPIs including data submission compliance rates, template usage rates, corrective action resolution rates, and stage-gate completion rates across all active hyperscale programs as part of the organization's monthly PMO compliance performance reporting</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">Ad Hoc Reporting &amp; Stakeholder Support</div>
+        <ul class="resp-list">
+          <li>Respond to ad hoc KPI and performance reporting requests from the VP of Program Management, Portfolio Manager, Program Directors, and PMO Compliance Manager — producing accurate, clearly formatted, and appropriately scoped metric extracts, performance snapshots, and custom reporting outputs within the agreed turnaround timeframe for each request type</li>
+          <li>Support Program Managers in interpreting their program's KPI scorecard performance — providing clear explanations of metric calculations, threshold definitions, and variance drivers to help Program Managers understand what their scorecard data means and what delivery actions are most likely to improve red or amber status indicators</li>
+          <li>Prepare KPI data packages and performance exhibits for executive client briefings, quarterly portfolio reviews, and senior management reporting meetings — producing clean, professionally formatted metric summaries and performance trend exhibits that support confident and accurate data presentation by the organization's senior leadership in high-stakes meetings</li>
+          <li>Collaborate with the Dashboard Developer (Power BI/Tableau) to ensure all standard KPI reports and scorecards produced in Excel are also correctly reflected in the organization's interactive Power BI dashboards — providing the Developer with KPI definitions, calculation specifications, threshold values, and reporting format requirements to ensure dashboard and report outputs are fully aligned</li>
+          <li>Support onboarding of new Program Managers and Project Managers — providing training on the organization's KPI reporting requirements, scorecard submission processes, data collection templates, and reporting calendar obligations to ensure new team members understand their reporting responsibilities from their first week on the program</li>
+        </ul>
+      </div>
+
+      <div class="resp-group">
+        <div class="group-title">Reporting Process Improvement &amp; Automation</div>
+        <ul class="resp-list">
+          <li>Identify and implement improvements to the organization's KPI report production processes — developing Excel macros, Power Query automation workflows, and standardized calculation templates that reduce manual report production time, minimize human calculation error, and increase the reliability and consistency of the organization's recurring KPI reporting outputs</li>
+          <li>Work with the Data Analyst (Project Performance) to automate KPI data feeds — identifying opportunities to connect KPI calculation templates directly to the organization's PMO data repository via Power Query or SQL, reducing the manual data entry burden on the Reporting and Performance Analytics team and improving data refresh frequency across the organization's standard reporting suite</li>
+          <li>Develop and maintain the organization's reporting template library — building and version-controlling all standard KPI report templates, scorecard formats, and executive summary layouts used across the hyperscale PMO, and ensuring all templates reflect current the organization branding standards, reporting requirements, and client-specific formatting specifications</li>
+          <li>Contribute to the organization's continuous reporting improvement initiatives — identifying recurring data quality issues, reporting bottlenecks, and distribution process inefficiencies, and working with the PMO Analyst and Data Analyst to resolve root causes and implement sustainable process improvements that strengthen the organization's reporting reliability over time</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div>
+      <div class="section-label">Qualifications &amp; Requirements</div>
+      <ul class="qual-list">
+        <li>Must be authorized to work in the United States without current or future visa sponsorship; The organization participates in E-Verify</li>
+        <li>Bachelor's degree in Business Administration, Information Systems, or Statistics required; Business Analytics or Finance accepted with directly relevant KPI reporting or data reporting experience</li>
+        <li>2+ years of experience in a KPI reporting, data reporting, metrics analyst, or PMO analyst role — with demonstrated ability to produce accurate, timely, and well-formatted structured performance reports on a recurring reporting schedule in a construction, infrastructure, or project controls environment</li>
+        <li>Experience supporting KPI reporting in a hyperscale data center, telecom infrastructure, or critical construction PMO environment in the United States is strongly preferred</li>
+        <li>CAPM certification preferred; Microsoft Excel Associate, Power BI Data Analyst Associate (PL-300), or Google Data Analytics Professional Certificate are a strong plus</li>
+        <li>Advanced proficiency in Microsoft Excel — including complex formula development, PivotTables, Power Query, conditional formatting, RAG status automation, and structured report template design for recurring KPI and scorecard production</li>
+        <li>Working proficiency in Microsoft Power BI — including report consumption, data validation within published dashboards, and basic report editing and formatting; Power BI report development experience is a plus</li>
+        <li>Solid working knowledge of project performance KPIs applicable to construction and infrastructure delivery — including schedule performance index (SPI), cost performance index (CPI), milestone adherence rate, earned value metrics, change order volume tracking, and safety incident rate reporting</li>
+        <li>Strong data validation and quality assurance skills — demonstrated ability to identify calculation errors, data anomalies, and logical inconsistencies in project performance datasets before incorporating data into published reports</li>
+        <li>Excellent organizational skills — demonstrated ability to manage multiple concurrent recurring reporting deadlines, maintain a structured reporting calendar, and consistently deliver all scheduled outputs accurately and on time without prompting</li>
+        <li>Strong written communication skills — demonstrated ability to produce clearly formatted, professionally presented KPI reports and scorecards that communicate performance data accurately and accessibly to both technical and non-technical audiences</li>
+        <li>Working knowledge of SQL for basic data extraction and validation queries is a plus; willingness to develop SQL proficiency within the role is required</li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="section-label">Core Skills</div>
+      <div class="skills-wrap">
+        <span class="skill-pill">KPI Framework Management</span>
+        <span class="skill-pill">Scorecard Design &amp; Maintenance</span>
+        <span class="skill-pill">RAG Status Reporting</span>
+        <span class="skill-pill">Scheduled Report Production</span>
+        <span class="skill-pill">Microsoft Excel (Advanced)</span>
+        <span class="skill-pill">Power Query Automation</span>
+        <span class="skill-pill">Data Validation &amp; Reconciliation</span>
+        <span class="skill-pill">Reporting Calendar Management</span>
+        <span class="skill-pill">Portfolio Performance Scorecards</span>
+        <span class="skill-pill">Client KPI Submissions</span>
+        <span class="skill-pill">Microsoft Power BI (Working)</span>
+        <span class="skill-pill">KPI Threshold Management</span>
+        <span class="skill-pill">Ad Hoc Reporting</span>
+        <span class="skill-pill">EVM Metrics Reporting</span>
+        <span class="skill-pill">Reporting Process Automation</span>
+        <span class="skill-pill">Stakeholder Communication</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <div class="f-left">Hyperscale PMO &nbsp;·&nbsp; <strong>Job Description #17 of 18</strong></div>
+    <div class="f-right">April 2026</div>
+  </div>
+
+</div>
+</body>
+</html>
